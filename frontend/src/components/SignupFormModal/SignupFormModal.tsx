@@ -4,7 +4,6 @@ import { useModal } from "../../context/Modal";
 import { thunkSignup } from "../../redux/session";
 import { FaArrowLeft } from "react-icons/fa";
 import LoginFormModal from "../LoginFormModal";
-// import "./SignupForm.css";
 
 
 interface ISignUpErrors {

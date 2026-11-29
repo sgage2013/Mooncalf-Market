@@ -2,8 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { useDispatch } from "react-redux";
 import { FaUserCircle } from "react-icons/fa";
 import { thunkLogout } from "../../redux/session";
-// import OpenModalMenuItem from "./OpenModalMenuItem";
-// import SignupFormModal from "../SignupFormModal";
 import { useAppSelector } from "../../redux/store";
 import { useNavigate } from "react-router-dom";
 import { useModal } from "../../context/Modal";

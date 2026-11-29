@@ -6,7 +6,6 @@ import { AnyAction } from "redux";
 import {FaMoon} from "react-icons/fa";
 import { FaWandMagicSparkles } from "react-icons/fa6";
 import SignupFormModal from "../SignupFormModal";
-// import "./LoginForm.css";
 
 
 interface IErrors {
