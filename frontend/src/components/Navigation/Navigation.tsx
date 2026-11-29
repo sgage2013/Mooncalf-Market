@@ -60,7 +60,6 @@ function Navigation(): JSX.Element {
           <div className="cart-profile-group">
             <div className="profile-cart">
               <ProfileButton />
-              {!user && <span className="nav-action-label">Sign in</span>}
             </div>
 
             <NavLink to="/cart" className="cart-link">

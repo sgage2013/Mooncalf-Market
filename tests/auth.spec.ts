@@ -15,6 +15,6 @@ test('log out function works correctly', async ({ page }) => {
     //Locate and click the log out button in the dropdown menu
     await page.getByRole('button', { name: 'Log Out' }).click();
 
-    //Assert that the user is redirected to the login page and the demo login button is visible
-    await expect(page.getByRole('button', { name: 'Demo login' })).toBeVisible();
+    //Assert that the Sign In button is visible, indicating the user has been logged out
+    await expect(page.locator(".nav-action-label", { hasText: "Sign In" })).toBeVisible();
 });

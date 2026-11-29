@@ -168,6 +168,7 @@
   font-weight: 500;
   color: #d4d1de;
   white-space: nowrap;
+  margin-left: 0.25rem;
 }
 .logo-link {
   display: inline-flex;

@@ -14,7 +14,7 @@ export async function login(page: Page) {
   // Wait for the URL to change to the login page
   await page.waitForURL("https://mooncalf-market.onrender.com/login");
 
-  // Locate and click th demo login button
+  // Locate and click the demo login button
   await page.getByRole("button", { name: "Demo login" }).click();
 
   //Assert that the hero content is visible
@@ -23,28 +23,25 @@ export async function login(page: Page) {
 
 export async function clearCart(page: Page) {
 
+//Start listening before navigating so the response isnt missed
+   const cartLoaded = page.waitForResponse(
+    (res) => res.url().includes("/api/cart") && res.request().method() === "GET"
+  );
+
   // Navigate to the cart page
   await page.goto("https://mooncalf-market.onrender.com/cart");
+  await cartLoaded;
 
-  //Creat an itemCount variable to store the number of items in the cart
-  let itemCount = await page.locator(".cart-item").count();
-
-  //Initialize a foor loop to determine if there are items in the cart
-  if (itemCount > 0) { 
-    //Wait for the first cart item to be visible
-  await page.locator(".cart-item").first().waitFor();
-  
-  // Click the "Empty Knapsack" button to clear the cart
-  await page.getByRole("button", { name: "Empty Knapsack" }).click();
+// Check if the "Empty Knapsack" button is visible and click it if it is
+  const emptyButton = page.getByRole("button", { name: "Empty Knapsack" });
+if (await emptyButton.isVisible()) {
+  await emptyButton.click();
+}
 
   //Once the cart is emptied, click the link to return to the home page
   await page.getByRole('link', {name: "Time to visit the shops" }).click();
 
 
-
-} else {
-
-  // If there are no items in the cart, just click return
-  await page.getByRole('link', {name: "Time to visit the shops" }).click();
-}
+//Assert that the cart has 0 items
+await expect(page.locator('.cart-badge')).toHaveText('0');
 }
