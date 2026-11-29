@@ -2,7 +2,9 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useModal } from "../../context/Modal";
 import { thunkSignup } from "../../redux/session";
-import "./SignupForm.css";
+import { FaArrowLeft } from "react-icons/fa";
+import LoginFormModal from "../LoginFormModal";
+// import "./SignupForm.css";
 
 
 interface ISignUpErrors {
@@ -33,7 +35,7 @@ function SignupFormModal() {
     password: "",
     confirmPassword: ""
   });
-  const { closeModal } = useModal();
+  const { closeModal, setModalContent } = useModal();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -64,6 +66,14 @@ function SignupFormModal() {
 
   return (
     <>
+
+    <button
+  type="button"
+  className="auth-back"
+  onClick={() => setModalContent(<LoginFormModal />)}
+>
+  <FaArrowLeft /> Back
+</button>
       <h1>Sign Up</h1>
       {errors.server && <p>{errors.server}</p>}
       <form onSubmit={handleSubmit}>

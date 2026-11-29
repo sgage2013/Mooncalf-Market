@@ -1,29 +1,255 @@
 #modal {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  z-index: 1000;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  overflow-y: auto;
-  padding: 40px 0;
-  z-index: 1000;
+  align-items: center;
 }
 
 #modal-background {
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.7);
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 7, 12, 0.75);
+  backdrop-filter: blur(3px);
 }
 
 #modal-content {
   position: relative;
-  background-color:rgba(62, 62, 62, 0);
-  max-width: 500px;
-  width: 90%;
+  width: calc(100% - 2rem);
+  max-width: 420px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 2rem;
+  box-sizing: border-box;
+  background: #1b1a23;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 }
+
+#modal-content * {
+  box-sizing: border-box;
+}
+
+#modal-content h1 {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-size: 1.6rem;
+  color: #f4f1ea;
+}
+
+.auth-modal-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.auth-modal-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 197, 66, 0.45);
+  background: rgba(245, 197, 66, 0.08);
+  color: #f5c542;
+  font-size: 1.1rem;
+}
+
+#modal-content .auth-modal-title {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
+  text-transform: none;
+  font-variant: normal;
+  font-family: "Cinzel", serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f4f1ea;
+}
+
+#modal-content .auth-modal-sub {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  color: #8d8a9b;
+}
+
+#modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+#modal-content label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-family:
+  "Inter",
+  system-ui,
+  -apple-system,
+  sans-serif;
+    font-style: normal;
+  font-weight: 500;
+  color: #a39fb2;
+}
+
+#modal-content input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem 1rem;
+  min-height: 46px;
+  background: #111015;
+  color: #f4f1ea;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  font-size: 0.9rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+#modal-content input::placeholder {
+  color: #6d6a7a;
+}
+
+#modal-content input:focus {
+  border-color: #8b75d6;
+  box-shadow: 0 0 0 3px rgba(139, 117, 214, 0.2);
+}
+
+#modal-content p {
+  margin: -0.5rem 0 0;
+  font-size: 0.8rem;
+  color: #f95858;
+}
+
+#modal-content button[type="submit"] {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 0.75rem;
+  padding: 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f5c542;
+  color: #111015;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+
+#modal-content button[type="submit"]:hover {
+  background: #ffd75e;
+  transform: scale(1.05);
+}
+
+#modal-content button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 1.5rem;
+  background: #111015;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+#modal-content .auth-tab {
+  padding: 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #8d8a9b;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+#modal-content .auth-tab:hover {
+  color: #f4f1ea;
+}
+
+#modal-content .auth-tab.active {
+  background: #26242f;
+  color: #f4f1ea;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.75rem;
+  color: #6d6a7a;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#modal-content .auth-demo {
+   display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.8rem;
+  border-radius: 999px;
+  background: transparent;
+  color: #c997f6;
+  border: 1px solid rgba(139, 117, 214, 0.55);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#modal-content .auth-demo:hover {
+  background: rgba(139, 117, 214, 0.12);
+}
+
+#modal-content .auth-back {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #8d8a9b;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+#modal-content .auth-back:hover {
+  color: #f4f1ea;
+  background: rgba(255, 255, 255, 0.08);
+}
+

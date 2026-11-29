@@ -1,13 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { useDispatch } from "react-redux";
 import { FaUserCircle } from "react-icons/fa";
-import Avatar from "@mui/material/Avatar";
 import { thunkLogout } from "../../redux/session";
-import OpenModalMenuItem from "./OpenModalMenuItem";
-import LoginFormModal from "../LoginFormModal";
-import SignupFormModal from "../SignupFormModal";
+// import OpenModalMenuItem from "./OpenModalMenuItem";
+// import SignupFormModal from "../SignupFormModal";
 import { useAppSelector } from "../../redux/store";
 import { useNavigate } from "react-router-dom";
+import { useModal } from "../../context/Modal";
+import LoginFormModal from "../LoginFormModal";
 import "./Navigation.css";
 
 function ProfileButton(): JSX.Element {
@@ -16,6 +16,15 @@ function ProfileButton(): JSX.Element {
   const user = useAppSelector((store) => store.session.user);
   const ulRef = useRef<any>();
   const navigate = useNavigate();
+  const { setModalContent } = useModal();
+
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    if (!user) {
+      setModalContent(<LoginFormModal />);
+      return;
+    }
+    toggleMenu(e);
+  };
 
   const toggleMenu = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.stopPropagation();
@@ -46,13 +55,15 @@ function ProfileButton(): JSX.Element {
 
   return (
     <div className="profile-button-container">
-      <button onClick={(e) => toggleMenu(e)}>
+      <button
+        onClick={handleClick}
+        aria-label={user ? "Profile menu" : "Sign in"}
+      >
         <FaUserCircle />
+        {!user && <span className="nav-action-label">Sign In</span>}
       </button>
-      {showMenu && (
+      {showMenu && user && (
         <ul className={"profile-dropdown"} ref={ulRef}>
-          {user ? (
-            <>
               <li>{user.username}</li>
               <li>{user.email}</li>
               <li>
@@ -68,21 +79,6 @@ function ProfileButton(): JSX.Element {
                   Edit Profile
                 </button>
               </li>
-            </>
-          ) : (
-            <>
-              <OpenModalMenuItem
-                itemText="Log In"
-                onItemClick={closeMenu}
-                modalComponent={<LoginFormModal />}
-              />
-              <OpenModalMenuItem
-                itemText="Sign Up"
-                onItemClick={closeMenu}
-                modalComponent={<SignupFormModal />}
-              />
-            </>
-          )}
         </ul>
       )}
     </div>
