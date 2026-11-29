@@ -1,0 +1,33 @@
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+}
+
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f4f1ea;
+}
+
+.breadcrumbs li + li::before {
+  content: "›";
+  color: #6d6a7a;
+}
+
+.breadcrumbs a {
+  color: #a39fb2;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumbs a:hover {
+  color: #f5c542;
+}
