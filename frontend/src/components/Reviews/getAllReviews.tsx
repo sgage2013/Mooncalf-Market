@@ -5,7 +5,7 @@ import { getOneItemThunk } from "../../redux/items";
 import { IReview } from "../../redux/types/review";
 import { IItemWithReviews } from "../../redux/types/item";
 import { Rating } from "@mui/material";
-import { useNavigate, useParams, NavLink } from "react-router-dom";
+import { useParams, NavLink } from "react-router-dom";
 import "./getAllReviews.css";
 
 function GetAllReviews() {
@@ -15,14 +15,7 @@ function GetAllReviews() {
   const reviews: IReview[] = useAppSelector((state: RootState) =>
       itemId ? (state.reviews.reviewsByItem[parseInt(itemId, 10)] || []) : []
     );
-  const user = useAppSelector((state) => state.session.user);
-  const navigate = useNavigate()
 
-  useEffect(() => {
-    if (!user) {
-      navigate("/login");
-    }
-  }, [user, navigate]);
 
   useEffect(() => {
     if (itemId) {
