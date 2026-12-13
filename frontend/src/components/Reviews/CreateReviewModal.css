@@ -1,47 +1,94 @@
 .create-review-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
+width: 100%;
+}
+.create-review-modal h2 {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  text-transform: none;
+  font-family: "Cinzel", serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #f4f1ea;
+}
+  
+.create-review-modal form {
+  background: none;
+  padding: 0;
+  box-shadow: none;
   width: 100%;
-  height: 100%;
-  background-color: rgba(119, 118, 118, 0.5);
+}
+
+.create-review-modal form > div:first-child {
   display: flex;
   justify-content: center;
-  align-items: center;
 }
-.create-review-modal form {
-  background-color: #8b8b8b87;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0,  0, 0.3);
-  width: 300px;
+
+#modal-content .create-review-modal .MuiRating-root label {
+  display: inline-flex;
+  flex-direction: row;
+  font-size: 1.25rem;
+}
+
+.create-review-modal .MuiRating-iconFilled {
+  color: #f5c542;
+}
+
+.create-review-modal .MuiRating-iconEmpty {
+  color: #6a6871;
 }
 .create-review-modal button {
-  background: linear-gradient(135deg, #c896ff 0%, #8b4789 100%);
-    color: white;
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: 'Cinzel', serif;
-    font-size: 0.813rem;
-    transition: all 0.2s ease;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.8rem;
+  background: transparent;
+  color: #a39fb2;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
 }
-.create-review-modal button:hover {
-      transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(200, 150, 255, 0.3);
+.create-review-modal button:hover:not(:disabled) {
+  color: #f4f1ea;
+  border-color: rgba(255, 255, 255, 0.3);
 }
-.error-messages {
-  color: rgb(128, 1, 1);
-  font-size: 0.9em;
-  margin-top: 5px;
-  margin-bottom: 10px;
+
+.create-review-modal button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.create-review-modal .error-messages {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  color: #f95252;
 }
 .create-review-modal textarea {
-    width: 90%;
-    height: 100px;
-    padding: 10px;
-    border-radius: 4px;
-    border: 1px solid #0b0b0b;
-    font-family: 'comfortaa';
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: 0.85rem 1rem;
+  box-sizing: border-box;
+  resize: vertical;
+  background: #111015;
+  color: #f4f1ea;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: 'comfortaa';
+}
+
+.create-review-modal textarea::placeholder {
+  color: #6d6a7a;
+}
+
+.create-review-modal textarea:focus {
+  border-color: #8b75d6;
+  box-shadow: 0 0 0 3px rgba(139, 117, 214, 0.22);
 }

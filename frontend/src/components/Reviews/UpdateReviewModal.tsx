@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useAppDispatch, useAppSelector } from '../../redux/store'
+import { useAppDispatch } from '../../redux/store'
 import { useModal } from '../../context/Modal'
 import { Rating } from '@mui/material'
 import { updateReviewThunk } from '../../redux/reviews'
-import { useNavigate } from 'react-router-dom'
 import { IExistingReview } from '../../redux/types/review'
 import './UpdateReviewModal.css'
 
@@ -15,19 +14,12 @@ interface IUpdateReviewModalProps {
 
 function UpdateReviewModal({ review, onSuccess  }: IUpdateReviewModalProps) {
   const dispatch = useAppDispatch()
-  const navigate = useNavigate()
-  const user = useAppSelector(state => state.session.user)
   const { closeModal } = useModal()
   const [stars, setStars] = useState<number>(review.stars)
   const [reviewBody, setReviewBody] = useState<string>(review.reviewBody)
   const [errors, setErrors] = useState<string[]>([])
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-    useEffect(() => {
-  if (!user){
-    navigate('/login')
-  }
-}, [user, navigate]);
 
 useEffect(() => {
     setStars(review.stars);

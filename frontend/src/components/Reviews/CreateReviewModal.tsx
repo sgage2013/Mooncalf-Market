@@ -3,7 +3,6 @@ import { useAppDispatch, useAppSelector } from '../../redux/store'
 import { useModal } from '../../context/Modal'
 import { Rating } from '@mui/material'
 import { createReviewThunk } from '../../redux/reviews'
-import { useNavigate } from 'react-router-dom'
 import './CreateReviewModal.css'
 
 interface CreateReviewModalProps {
@@ -13,7 +12,6 @@ interface CreateReviewModalProps {
 
 function CreateReviewModal({ itemId, onSuccess }: CreateReviewModalProps) {
   const dispatch = useAppDispatch()
-  const navigate = useNavigate()
   const user = useAppSelector(state => state.session.user)
   const { closeModal } = useModal()
   const [stars, setStars] = useState<number>(0)
@@ -21,11 +19,6 @@ function CreateReviewModal({ itemId, onSuccess }: CreateReviewModalProps) {
   const [errors, setErrors] = useState<string[]>([])
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-    useEffect(() => {
-  if (!user){
-    navigate('/login')
-  }
-}, [user, navigate]);
 
 const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();

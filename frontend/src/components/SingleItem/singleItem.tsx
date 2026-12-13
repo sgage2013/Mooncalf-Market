@@ -1,12 +1,15 @@
 import { useEffect, useState, useCallback } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { IItemWithReviews } from "../../redux/types/item";
 import { IReview, IExistingReview } from "../../redux/types/review";
 import { useAppDispatch, useAppSelector, RootState } from "../../redux/store";
 import { getOneItemThunk } from "../../redux/items";
 import { getReviewByItemThunk } from "../../redux/reviews";
 import { addToCartThunk } from "../../redux/cart";
+import { ICategory } from "../../redux/types/category";
+import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import { Rating } from "@mui/material";
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import OpenModalButton from "../OpenModalButton";
 import CreateReviewModal from "../Reviews/CreateReviewModal";
 import UpdateReviewModal from "../Reviews/UpdateReviewModal";
@@ -14,29 +17,30 @@ import DeleteReviewModal from "../Reviews/DeleteReviewModal";
 import "./singleItem.css";
 
 function SingleItem() {
-  const { itemId } = useParams<{
+  const { categoryId, subCategoryId, itemId } = useParams<{
     categoryId: string;
     subCategoryId: string;
     itemId: string;
   }>();
-  const navigate = useNavigate();
+
+  const allCategories = useAppSelector((state) => state.categories.categories);
+  const [quantity, setQuantity] = useState(1);
+
+  const category: ICategory | undefined = allCategories.find(
+    (c: ICategory) => c.id === Number(categoryId),
+  );
+  const subCategory = category?.subcategories?.find(
+    (s) => s.id === Number(subCategoryId),
+  );
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.session.user);
   const item: IItemWithReviews | null = useAppSelector(
-    (state) => state.items.currentItem
+    (state) => state.items.currentItem,
   );
   const reviews: IReview[] = useAppSelector((state: RootState) =>
-    itemId ? state.reviews.reviewsByItem[parseInt(itemId, 10)] || [] : []
+    itemId ? state.reviews.reviewsByItem[parseInt(itemId, 10)] || [] : [],
   );
-  const [loading, setLoading] = useState(true);
-  const [errors, setErrors] = useState<string | null>(null);
   const [currentImage, setCurrentImage] = useState(0);
-
-  useEffect(() => {
-    if (!user) {
-      navigate("/login");
-    }
-  }, [user, navigate]);
 
   const refreshReviews = useCallback(() => {
     if (itemId) {
@@ -53,8 +57,8 @@ function SingleItem() {
   }, [dispatch, itemId]);
 
   const handleReviewClose = useCallback(async () => {
-    await refreshReviews();
-    await getItemDetails();
+    refreshReviews();
+    getItemDetails();
   }, [refreshReviews, getItemDetails]);
 
   useEffect(() => {
@@ -64,40 +68,16 @@ function SingleItem() {
 
   const handleAddToCart = async () => {
     if (item?.id === undefined) return;
-    const quantity = 1;
     const res = await dispatch(addToCartThunk(item.id, quantity));
     if (res) {
       alert(`${item?.name} has been added to your knapsack!`);
     }
   };
-  useEffect(() => {
-    let currentItem: string;
 
-    if (itemId) {
-      currentItem = itemId;
-    } else {
-      setLoading(false);
-      setErrors("Missing params");
-      return;
-    }
-
-    setLoading(false);
-    setErrors(null);
-
-    getItemDetails();
-    refreshReviews();
-
-  }, [itemId, refreshReviews, getItemDetails]);
-
-  if (loading) {
-    return <div className="loading">Loading Item</div>;
-  }
   if (!item) {
-    return <div className="item-error">Item not found</div>;
+    return <div className="product-status">Accio Item</div>;
   }
-  if (errors) {
-    return <div className="errors">Error: {errors}</div>;
-  }
+
   const images = [
     item.mainImageUrl,
     item.image2Url,
@@ -112,40 +92,65 @@ function SingleItem() {
 
   const handlePrevImage = () => {
     setCurrentImage(
-      (prevIndex) => (prevIndex - 1 + images.length) % images.length
+      (prevIndex) => (prevIndex - 1 + images.length) % images.length,
     );
   };
 
+  const price =
+    typeof item.price === "string" ? parseFloat(item.price) : item.price;
+  const total = (price * quantity).toFixed(2);
+
+  const reviewCount = item.reviewCount ?? reviews.length;
+
   return (
-    <div className="main-container">
-      <div className="item-details">
-        <div className="image-gallery-container">
-          <div className="image-gallery">
+    <div className="product-page">
+      <Breadcrumbs
+        items={[
+          { label: category?.name ?? "", to: `/category/${categoryId}` },
+          {
+            label: subCategory?.name ?? "",
+            to: `/category/${categoryId}/${subCategoryId}/items`,
+          },
+          { label: item.name },
+        ]}
+      />
+
+      <div className="product-layout">
+        <div className="product-gallery">
+          <div className="product-gallery-main">
             <img
               src={images[currentImage]}
               alt={item.name}
-              className="main-image"
+              className="product-main-image"
             />
             {images.length > 1 && (
               <>
                 {" "}
-                <button onClick={handlePrevImage} className="image-prev-button">
-                  &lt;{" "}
+                <button
+                  aria-label="Previous Image"
+                  onClick={handlePrevImage}
+                  className="product-gallery-btn prev"
+                >
+                  ‹
                 </button>
-                <button onClick={handleNextImage} className="image-next-button">
-                  &gt;
+                <button
+                  aria-label="Next Image"
+                  onClick={handleNextImage}
+                  className="product-gallery-btn next"
+                >
+                  ›
                 </button>
               </>
             )}
           </div>
           {images.length > 1 && (
-            <div className="image-previews">
+            <div className="product-thumbs">
               {images.map((imgUrl, index) => (
                 <img
                   key={index}
                   src={imgUrl}
                   alt={`${item.name} preview ${index + 1}`}
-                  className={`preview-thumbnail ${
+                  className={`product-thumb ${
                     index === currentImage ? "active" : ""
                   }`}
                   onClick={() => setCurrentImage(index)}
@@ -154,38 +159,56 @@ function SingleItem() {
             </div>
           )}
         </div>
-        <div className="item-info">
-          <p className="item-title">{item.name}</p>
-          <div className="price-rating">
-          <p className="price">
-            $
-            {typeof item.price === "string"
-              ? parseFloat(item.price).toFixed(2)
-              : item.price.toFixed(2)}
-          </p>
-          {item.stars ? (
-            <div className="rating">
-              <Rating
-                name="read-only-avg-rating"
-                value={item.stars}
-                precision={0.1}
-                readOnly
-                size="medium"
-              />
-              <span>({item.stars.toFixed(1)})</span>
-            </div>
-          ) : (
-            <p className="no-ratings">No Ratings Yet</p>
-          )}
+        <div className="product-info">
+          {category && <p className="product-eyebrow">{category.name}</p>}
+          <h1 className="product-title">{item.name}</h1>
+          <div className="product-price-row">
+            <p className="product-price">${price.toFixed(2)}</p>
+            {item.stars ? (
+              <span className="product-rating-pill">
+                <StarRoundedIcon
+                  style={{ color: "#F5C427", fontSize: 18 }}
+                  aria-hidden="true"
+                />
+                <span>{item.stars.toFixed(1)}</span>
+                <span className="product-rating-count">
+                  ({reviewCount})
+                </span>
+              </span>
+            ) : (
+              <span className="product-rating-pill muted">No ratings yet</span>
+            )}
           </div>
-          <p className="description">{item.description}</p>
-          <div className="item-actions">
-            <button className="add-to-cart" onClick={handleAddToCart}>
-              Add to Cart
+          <p className="product-description">{item.description}</p>
+          <div className="product-purchase">
+            <div className="product-qty">
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              >
+                −
+              </button>
+              <span>{quantity}</span>
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+              >
+                +
+              </button>
+            </div>
+            <button
+              type="button"
+              className="product-add-btn"
+              onClick={handleAddToCart}
+            >
+              Add to Cart · ${total}
             </button>
           </div>
         </div>
       </div>
+
       <div className="reviews-container">
         <h2>Recent Reviews {item.reviewCount}</h2>
         {reviews.length > 0 ? (
@@ -209,7 +232,7 @@ function SingleItem() {
                 {user && user.id === review.userId && (
                   <div className="review-actions">
                     <OpenModalButton
-                      buttonText="Update Review"
+                      buttonText="Edit"
                       modalComponent={
                         <UpdateReviewModal
                           itemId={item.id}
@@ -220,9 +243,10 @@ function SingleItem() {
                       onModalClose={handleReviewClose}
                     />
                     <OpenModalButton
-                      buttonText="Delete Review"
+                      buttonText="Delete"
                       modalComponent={
-                        <DeleteReviewModal review={review as IExistingReview}
+                        <DeleteReviewModal
+                          review={review as IExistingReview}
                           onSuccess={handleReviewClose}
                         />
                       }
