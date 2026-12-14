@@ -23,6 +23,7 @@ export interface ICartState {
     orderTotal: number;
     errors: string | null;
     loading: boolean;
+    isDrawerOpen?: boolean;
 }
 
 export interface ICartItemData {

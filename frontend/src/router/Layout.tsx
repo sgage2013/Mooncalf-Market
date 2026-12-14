@@ -7,6 +7,7 @@ import { getCategoriesThunk } from "../redux/categories";
 import Navigation from "../components/Navigation/Navigation";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
+import CartDrawer from "../components/Cart/CartDrawer";
 
 const stripePromise = loadStripe(
   "pk_test_51RYiLeGsLIzRMXOp1GxJZKLeIGfSQjGJshMyTXhZcQD6FF8cPOAPKvXHMUJCornjSmBFn9wvcTgBCsvvRnpwbmEU00SeJChFll"
@@ -33,7 +34,7 @@ export default function Layout(): JSX.Element {
   const location = useLocation();
 
   const hideNav = ["/", "/login", "/signup"];
-  const hasNav = hideNav.includes(location.pathname);
+  const hasNav = hideNav.includes(location.pathname.toLowerCase());
 
   useEffect(() => {
     dispatch(thunkAuthenticate())
@@ -49,6 +50,7 @@ export default function Layout(): JSX.Element {
     <>
       <ModalProvider>
         {!hasNav && isLoaded && <Navigation />}
+        {isLoaded && <CartDrawer />}
         <Elements stripe={stripePromise} options={{ appearance }}>
           {isLoaded && <Outlet />}
         </Elements>
