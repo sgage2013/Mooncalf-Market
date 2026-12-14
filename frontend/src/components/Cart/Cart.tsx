@@ -14,17 +14,10 @@ import "./Cart.css";
 function Cart() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const user = useAppSelector((state) => state.session.user);
   const cartState: ICartState = useAppSelector((state) => state.cart);
   const cartItems: ICartItem[] = cartState.cart?.cartItems || [];
   const [loading, setLoading] = useState(true);
   const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
-
-  useEffect(() => {
-    if (!user) {
-      navigate("/login");
-    }
-  }, [user, navigate]);
 
   useEffect(() => {
     dispatch(getCartItemsThunk());
@@ -51,46 +44,70 @@ function Cart() {
     return <div>Loading...</div>;
   }
 
-  return (
-    <div className="cart-container">
-      <h1>Your Wares</h1>
+    return (
+    <div className="cart-page">
+      <header className="cart-page-header">
+        <p className="cart-page-eyebrow">
+          {totalItems} {totalItems === 1 ? "item" : "items"}
+        </p>
+        <h1 className="cart-page-title">Your Wares</h1>
+      </header>
+
       {cartItems.length === 0 ? (
-        <div className="empty-cart">
-        <p>Your knapsack is empty.</p>
-        <NavLink to={"/home"} className="nav-link">
-          Time to visit the shops
-        </NavLink>
+        <div className="cart-page-empty">
+          <p>Your knapsack is empty.</p>
+          <NavLink to="/home">Time to visit the shops</NavLink>
         </div>
       ) : (
-        <div className="cart-contents">
-          <div className="cart-main-column">
+        <div className="cart-page-layout">
+          <section className="cart-page-items">
             {cartItems.map((item: ICartItem) => (
-              <CartItem 
-              key={item.id} 
-              cartItem={item}
-              onUpdateQuantity={handleUpdateQuantity}
-              onRemoveFromCart={handleRemoveFromCart}
-            />
+              <CartItem
+                key={item.id}
+                cartItem={item}
+                onUpdateQuantity={handleUpdateQuantity}
+                onRemoveFromCart={handleRemoveFromCart}
+              />
             ))}
+          </section>
 
-            <p className="cart-total-items">Total Items: {totalItems}</p>
-          </div>
-          <div className="cart-totals">
-            <h2>Order Summary</h2>
-            <div className="cart-totals-line">
-
-            <p>Subtotal: ${cartState.subTotal.toFixed(2)}</p>
-            <p>Tax: ${cartState.tax.toFixed(2)}</p>
-            <p>Shipping: ${cartState.shipping.toFixed(2)}</p>
-            <p className="order-total">Order Total: ${cartState.orderTotal.toFixed(2)}</p>
+          <aside className="cart-page-summary">
+            <h2>Order summary</h2>
+            <div className="cart-page-line">
+              <span>Subtotal</span>
+              <span>${cartState.subTotal.toFixed(2)}</span>
             </div>
-            <button className="checkout-button" onClick={() => navigate("/checkout")}>Checkout</button>
-            <button className="empty-knapsack-button" onClick={handleClearCart}>Empty Knapsack</button>
-          </div>
+            <div className="cart-page-line">
+              <span>Tax</span>
+              <span>${cartState.tax.toFixed(2)}</span>
+            </div>
+            <div className="cart-page-line">
+              <span>Shipping</span>
+              <span>${cartState.shipping.toFixed(2)}</span>
+            </div>
+            <div className="cart-page-line total">
+              <span>Total</span>
+              <span>${cartState.orderTotal.toFixed(2)}</span>
+            </div>
+
+            <button
+              type="button"
+              className="cart-page-checkout"
+              onClick={() => navigate("/checkout")}
+            >
+              Checkout · ${cartState.orderTotal.toFixed(2)}
+            </button>
+            <button
+              type="button"
+              className="cart-page-clear"
+              onClick={handleClearCart}
+            >
+              Empty Knapsack
+            </button>
+          </aside>
         </div>
       )}
     </div>
   );
 }
-
 export default Cart;

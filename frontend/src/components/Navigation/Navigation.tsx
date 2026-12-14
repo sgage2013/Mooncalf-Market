@@ -1,9 +1,10 @@
 import { NavLink } from "react-router-dom";
 import { useState } from "react";
 import ProfileButton from "./ProfileButton";
-import { useAppSelector } from "../../redux/store";
+import { useAppSelector, useAppDispatch } from "../../redux/store";
 import { ISubCategory, ICategory } from "../../redux/types/category";
 import {ICartItem} from "../../redux/types/cart";
+import { openCartDrawer } from "../../redux/cart";
 import SearchIcon from '@mui/icons-material/Search'
 import BackpackOutlinedIcon from '@mui/icons-material/BackpackOutlined'
 import "./Navigation.css";
@@ -11,7 +12,7 @@ import "./Navigation.css";
 function Navigation(): JSX.Element {
   const categories = useAppSelector((state) => state.categories.categories);
   const [hoverCategory, setHoverCategory] = useState<ICategory | null>(null);
-  const user = useAppSelector((state) => state.session.user);
+  const dispatch = useAppDispatch();
   const cartItems = useAppSelector((state) => state.cart.cart?.cartItems || []);
 
   const handleCategoryHover = (category: ICategory) => {
@@ -62,7 +63,10 @@ function Navigation(): JSX.Element {
               <ProfileButton />
             </div>
 
-            <NavLink to="/cart" className="cart-link">
+            <NavLink to="/cart" className="cart-link"   onClick={(e) => {
+    e.preventDefault();
+    dispatch(openCartDrawer());
+  }}>
               <BackpackOutlinedIcon className="shopping-cart" />
               <span className="nav-action-label">Knapsack</span>
               <span className="cart-badge">{totalItems}</span>

@@ -7,6 +7,8 @@ const ADD_TO_CART = 'cart/addToCart';
 const UPDATE_CART_ITEM = 'cart/updateCartItem';
 const REMOVE_FROM_CART = 'cart/removeFromCart';
 const CLEAR_CART = 'cart/clearCart';
+const OPEN_CART_DRAWER = 'cart/openDrawer';
+const CLOSE_CART_DRAWER = 'cart/closeDrawer';
 
 
 export const setCartItems = (cart: ICartState['cart']) => ({
@@ -28,6 +30,12 @@ export const removeFromCart = (itemId: number) => ({
 export const clearCart = () => ({
     type: CLEAR_CART,
 }); 
+export const openCartDrawer = () => ({
+    type: OPEN_CART_DRAWER,
+});
+export const closeCartDrawer = () => ({
+    type: CLOSE_CART_DRAWER,
+});
 
 export const getCartItemsThunk = (): any => async (dispatch: any) => {
     try {
@@ -127,6 +135,7 @@ const initialState: ICartState = {
     orderTotal: 0,
     errors: null,
     loading: false,
+    isDrawerOpen: false,
 };
 
 const cartReducer = (state = initialState, action: IActionCreator): ICartState => {
@@ -154,9 +163,21 @@ const cartReducer = (state = initialState, action: IActionCreator): ICartState =
 
         case REMOVE_FROM_CART:
             return state;
+        
+            case OPEN_CART_DRAWER:
+                return {
+                    ...state,
+                    isDrawerOpen: true,
+                };
+            case CLOSE_CART_DRAWER:
+                return {
+                    ...state,
+                    isDrawerOpen: false,
+                };
         case CLEAR_CART:
             return {
                ...initialState,
+               isDrawerOpen: state.isDrawerOpen,
                 loading: false,
             };
             default:

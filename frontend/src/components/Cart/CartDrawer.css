@@ -1,0 +1,232 @@
+.cart-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(8, 7, 12, 0.6);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+.cart-drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 901;
+  width: min(420px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: #1b1a23;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.5);
+  transform: translateX(100%);
+  visibility: hidden; /* keeps the closed drawer's buttons out of the tab order */
+  transition:
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+.cart-drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.cart-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cart-drawer-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-transform: none;
+  font-family: "Cinzel", serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #f4f1ea;
+}
+
+.cart-drawer-count {
+  margin: 0.25rem 0 0;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.8rem;
+  color: #8d8a9b;
+}
+
+.cart-drawer-close {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8d8a9b;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.cart-drawer-close:hover {
+  color: #f4f1ea;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cart-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 1.5rem;
+}
+
+.cart-drawer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-drawer-empty {
+  padding: 3rem 0;
+  text-align: center;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.cart-drawer-empty p {
+  margin: 0 0 0.75rem;
+  color: #8d8a9b;
+}
+
+.cart-drawer-empty a {
+  color: #f5c542;
+  text-decoration: none;
+}
+
+.cart-drawer-footer {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.cart-drawer-summary-title {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8d8a9b;
+}
+
+.cart-drawer-line {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.4rem 0;
+  font-size: 0.9rem;
+  color: #a39fb2;
+}
+
+.cart-drawer-line.total {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f4f1ea;
+}
+
+.cart-drawer-checkout {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f5c542;
+  color: #111015;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cart-drawer-checkout:hover {
+  background: #ffd75e;
+}
+
+.cart-drawer-clear {
+  display: block;
+  margin: 0.9rem auto 0;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: #8d8a9b;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.cart-drawer-clear:hover {
+  color: #ff8a8a;
+}
+.cart-drawer-close:focus-visible {
+  outline: 2px solid #f5c542;
+  outline-offset: 2px;
+}
+.cart-drawer-secondary {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.9rem;
+}
+
+.cart-drawer-view-full {
+  padding: 0.25rem 0.5rem;
+  color: #a39fb2;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.cart-drawer-view-full:hover {
+  color: #f5c542;
+}
+
+.cart-drawer-clear {
+  display: inline-block;
+  margin: 0;
+}
