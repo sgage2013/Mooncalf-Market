@@ -41,11 +41,11 @@ function GetAllReviews() {
     (c: ICategory) => c.id === item?.categoryId,
   );
   const subCategory = category?.subcategories?.find(
-    (s) => s.id === item?.subcategoryId,
+    (s) => s.id === item?.subCategoryId,
   );
 
   const itemPath = item
-    ? `/category/${item.categoryId}/${item.subcategoryId}/items/${item.id}`
+    ? `/category/${item.categoryId}/${item.subCategoryId}/items/${item.id}`
     : "/home";
   const reviewCount = item?.reviewCount ?? reviews.length;
 
@@ -56,7 +56,7 @@ function GetAllReviews() {
           { label: category?.name ?? "", to: `/category/${item?.categoryId}` },
           {
             label: subCategory?.name ?? "",
-            to: `/category/${item?.categoryId}/${item?.subcategoryId}/items`,
+            to: `/category/${item?.categoryId}/${item?.subCategoryId}/items`,
           },
           { label: item?.name ?? "", to: itemPath },
           { label: "Reviews" },

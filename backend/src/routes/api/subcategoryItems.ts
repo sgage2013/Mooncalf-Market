@@ -1,6 +1,4 @@
-import { Response } from "express";
-import { ValidUser } from "../../typings/express";
-import { validateUser } from "../../utils/auth";
+import { Response, Request } from "express";
 import db from "../../db/models";
 const router = require("express").Router();
 
@@ -8,8 +6,7 @@ const { SubCategory, Item, Review } = db;
 
 router.get(
   "/category/:categoryId/:subCategoryId/items",
-  validateUser,
-  async (req: ValidUser, res: Response) => {
+  async (req: Request, res: Response) => {
     const { categoryId, subCategoryId } = req.params;
     try {
       const subCategory = await SubCategory.findOne({

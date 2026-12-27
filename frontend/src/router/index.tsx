@@ -1,9 +1,6 @@
-import { createBrowserRouter } from "react-router-dom";
-import LoginFormPage from "../components/LoginFormPage";
-import SignupFormPage from "../components/SignupFormPage";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import Layout from "./Layout";
 import SingleItem from "../components/SingleItem/singleItem";
-import LandingPage from "../components/Landing/Landing";
 import Home from "../components/Home/home";
 import CategoryPage from "../components/Categories/Categories";
 import SubcategoryItems from "../components/SubCategories/Subcategories";
@@ -20,15 +17,15 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <LandingPage />,
+        element: <Navigate to="/home" replace />,
       },
       {
         path: "/login",
-        element: <LoginFormPage />,
+        element: <Navigate to="/home" replace />,
       },
       {
-        path: "/signUp",
-        element: <SignupFormPage />,
+        path: "/signup",
+        element: <Navigate to="/home" replace />,
       },
       {
         path: "/home",

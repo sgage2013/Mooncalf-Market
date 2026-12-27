@@ -1,12 +1,10 @@
 import { NextFunction, Request, Response } from "express";
-import { ValidUser } from "../../typings/express";
-import { validateUser } from "../../utils/auth";
 import db from "../../db/models";
 const router = require("express").Router();
 
 const { Item, Review, Category, SubCategory } = db;
 
-router.get("/", async (req: ValidUser, res: Response) => {
+router.get("/", async (req: Request, res: Response) => {
   try {
     const categories = await Category.findAll({
       attributes: ['id', 'name'],

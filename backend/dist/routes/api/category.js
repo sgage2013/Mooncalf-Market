@@ -11,11 +11,10 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
-const auth_1 = require("../../utils/auth");
 const models_1 = __importDefault(require("../../db/models"));
 const router = require("express").Router();
 const { SubCategory, Category, Item } = models_1.default;
-router.get("/category/:categoryId", auth_1.validateUser, (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+router.get("/category/:categoryId", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const { categoryId } = req.params;
     try {
         const category = yield Category.findByPk(categoryId, {
@@ -45,7 +44,7 @@ router.get("/category/:categoryId", auth_1.validateUser, (req, res) => __awaiter
         return res.status(500).json({ message: "Failed to load Categories" });
     }
 }));
-router.get("/", auth_1.validateUser, (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+router.get("/", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const categories = yield Category.findAll({
             include: [

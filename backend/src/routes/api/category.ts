@@ -9,8 +9,7 @@ const { SubCategory, Category, Item } = db;
 //get one category and all subcategories
 router.get(
   "/category/:categoryId",
-  validateUser,
-  async (req: ValidUser, res: Response) => {
+  async (req: Request, res: Response) => {
     const { categoryId } = req.params;
     try {
       const category = await Category.findByPk(categoryId, {
@@ -44,8 +43,7 @@ router.get(
 //get all categories for sitewide navigation
 router.get(
   "/",
-  validateUser,
-  async (req: ValidUser, res: Response) => {
+  async (req: Request, res: Response) => {
     try {
       const categories = await Category.findAll({
         include: [
