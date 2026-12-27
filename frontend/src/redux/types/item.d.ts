@@ -12,7 +12,6 @@ export interface IFullItem {
     image4Url?: string;
     image5Url?: string;
     categoryId: number;
-    subcategoryId: number;
 }
 
 export interface IItemState {
@@ -39,4 +38,6 @@ export interface IItemWithReviews extends IFullItem {
     reviews: IReview[];
     stars: number;
     reviewCount: number;
+    categoryId: number;
+    subCategoryId: number;
 }

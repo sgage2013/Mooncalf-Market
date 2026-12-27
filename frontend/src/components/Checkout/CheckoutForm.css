@@ -1,103 +1,115 @@
 .checkout-form {
-  padding: 20px 20px 50px 20px;
-  background-color: rgba(116, 116, 116, 0.842);
-  border-radius: 10px;
-  box-shadow: 0px -5px 20px rgb(192, 112, 241);
   width: 100%;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
 }
 .checkout-form h2 {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
   text-align: center;
-  color: rgb(0, 0, 0);
-  margin-bottom: 20px;
+  text-transform: none;
   font-family: "Cinzel", serif;
-  font-size: 1.75rem;
-  color: #4d2362;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #f4f1ea;
+}
+.checkout-form h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8d8a9b;
+}
+
+.demo-cards-details {
+  padding: 0.7rem 0.9rem;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  font-size: 0.78rem;
+  color: #8d8a9b;
 }
 .demo-cards ul {
+  margin: 0.7rem 0 0;
+  padding: 0;
   list-style: none;
-  padding: 20px;
 }
 .demo-cards li {
-  margin-bottom: 10px;
-  padding: 10px;
-  background-color: rgba(192, 190, 190, 0.527);
-  border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(206, 151, 233, 0.522);
-  font-size: 15px;
-  font-family: "Cinzel";
-  color: rgb(96, 10, 138);
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  background: #111015;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #d4d1de;
+}
+.checkout-form .demo-cards li:last-child {
+  margin-bottom: 0;
 }
 .demo-cards-details summary {
-  font-size: 16px;
-  font-family: "Cinzel", serif;
-  color: #3b0456;
   cursor: pointer;
-  margin-bottom: 10px;
+  color: #a39fb2;
 }
 .checkout-form button {
-  padding: 7px;
-  background: linear-gradient(135deg, #c896ff 0%, #8b4789 100%);
-  color: rgb(255, 255, 255);
-  border: none;
-  border-radius: 4px;
+   width: 100%;
+  min-height: 44px;
+  padding: 0.7rem;
+  background: transparent;
+  color: #a39fb2;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  font-family: "Cinzel";
+  font-size: 0.85rem;
   cursor: pointer;
-  font-size: 13px;
-  margin: 15px auto;
-  display: flex;
-  justify-content: center;
-  font-family: "Cinzel", serif;
-  width: 100%;
+  transition: color 0.2s, border-color 0.2s;
 }
 .checkout-form button:hover {
-  background: linear-gradient(135deg, #c896ff 0%, #673265 100%);
-  cursor: pointer;
+  color: #f4f1ea;
+  border-color: rgba(255, 255, 255, 0.3);
   transform: translateY(-2px);
 }
 .shipping-info {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  align-items: left;
-  margin-bottom: 20px;
+  gap: 1rem;
 }
 .shipping-info h3 {
-  font-size: 1.25rem;
-  color: #4d2362;
-  font-family: "Cinzel", serif;
-  border-bottom: solid 1px #cf8bfffc;
+  margin: 0.25rem 0 0;
+  padding: 0 0 0.6rem;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   text-align: center;
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: "Cinzel", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #f4f1ea;
 }
 .shipping-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 1rem;
 }
-.shipping-info label {
-  display: flex;
-  flex-direction: column;
-  font-size: medium;
-  font-weight: 550;
-  font-family: 'Cinzel', serif;
-  color: #4d2362;
-}
-.shipping-info input {
-  padding: 5px;
-  box-shadow: #c896ff 0px 2px 4px;
-  border-radius: 4px;
-  font-size: 1.1rem;
-  background-color: rgba(225, 224, 224, 0.641);
-  color: black;
-  font-family: "dumbledor", serif;
-  border: none;
+.checkout-form .shipping-grid label {
+  min-width: 0;
 }
 .card-element-container {
-  margin: 20px 0;
-  padding: 12px;
-  background-color: white;
-  border-radius: 4px;
-  cursor: text;
+  padding: 0.95rem 1rem;
+  background: #111015;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-.errors {
+.card-element-container:focus-within {
+  border-color: #8b75d6;
+  box-shadow: 0 0 0 3px rgba(139, 117, 214, 0.22);
+}
+.checkout-form .errors {
   background-color: #faf1e6;
   border-left: 5px solid #e2577f;
   border-top: 1px solid #e2577f;
@@ -109,9 +121,9 @@
   margin: 15px 0;
   border-radius: 4px;
   box-shadow: 0 4px 6px rgba(139, 71, 137, 0.1);
-  animation: shake 0.4s ease-in-out;
+  animation: checkout-shake 0.4s ease-in-out;
 }
-@keyframes shake {
+@keyframes checkout-shake {
   0%,
   100% {
     transform: translateX(0);

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { ModalProvider, Modal } from "../context/Modal";
 import { thunkAuthenticate } from "../redux/session";
@@ -29,15 +29,13 @@ const appearance = {
 };
 
 export default function Layout(): JSX.Element {
-  const dispatch = useDispatch();
   const [isLoaded, setIsLoaded] = useState(false);
-  const location = useLocation();
+  const dispatch = useDispatch();
 
-  const hideNav = ["/", "/login", "/signup"];
-  const hasNav = hideNav.includes(location.pathname.toLowerCase());
 
   useEffect(() => {
     dispatch(thunkAuthenticate())
+    .catch(() => {})
       .then(() => {
         return dispatch(getCategoriesThunk());
       })
@@ -49,7 +47,7 @@ export default function Layout(): JSX.Element {
   return (
     <>
       <ModalProvider>
-        {!hasNav && isLoaded && <Navigation />}
+        {isLoaded && <Navigation />}
         {isLoaded && <CartDrawer />}
         <Elements stripe={stripePromise} options={{ appearance }}>
           {isLoaded && <Outlet />}

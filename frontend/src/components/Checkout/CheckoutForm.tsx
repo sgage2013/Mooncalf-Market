@@ -13,7 +13,7 @@ function CheckoutForm() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.session.user);
-  const {closeModal} = useModal();
+  const { closeModal } = useModal();
   const [address, setAddress] = useState<string>("");
   const [city, setCity] = useState<string>("");
   const [state, setState] = useState<string>("");
@@ -23,13 +23,6 @@ function CheckoutForm() {
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const backendUrl =
     import.meta.env.VITE_BACKEND_URL || "https://mooncalf-market.onrender.com";
-
-  useEffect(() => {
-    if (!user) {
-      navigate("/login");
-      return;
-    }
-  }, [user, navigate]);
 
   const fetchClientSecret = useCallback(async () => {
     try {
@@ -59,71 +52,77 @@ function CheckoutForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isLoading) return;
     setErrors(null);
-    setIsLoading(false);
 
     if (!stripe || !elements || !clientSecret) {
       setErrors("Unable to load Stripe");
-      setIsLoading(false);
       return;
     }
     if (!address || !city || !state || !zip || zip.length < 5) {
       setErrors("Please enter a valid address");
-      setIsLoading(false);
       return;
     }
     const cardElement = elements.getElement(CardElement);
 
     if (!cardElement) {
       setErrors("Card element not found.");
-      setIsLoading(false);
       return;
     }
-    const { error: stripeError, paymentIntent } =
-      await stripe.confirmCardPayment(clientSecret!, {
-        payment_method: {
-          card: cardElement,
-        },
-      });
-    if (stripeError) {
-      if (stripeError.decline_code === "insufficient_funds") {
-        setErrors("Insufficient funds, please try a different card.");
-      } else if (stripeError.decline_code === "generic_decline") {
-        setErrors("Payment declined, please try a different card.");
-      } else {
-        setErrors("Invalid card details");
+
+    setIsLoading(true);
+    try {
+      const { error: stripeError, paymentIntent } =
+        await stripe.confirmCardPayment(clientSecret!, {
+          payment_method: {
+            card: cardElement,
+          },
+        });
+      if (stripeError) {
+        if (stripeError.decline_code === "insufficient_funds") {
+          setErrors("Insufficient funds, please try a different card.");
+        } else if (stripeError.decline_code === "generic_decline") {
+          setErrors("Payment declined, please try a different card.");
+        } else {
+          setErrors("Invalid card details");
+        }
+        return;
       }
-      setIsLoading(false);
-      return;
-    }
 
-    if (!paymentIntent || paymentIntent.status !== "succeeded") {
-      setErrors("Payment failed");
-      setIsLoading(false);
-      return;
-    }
+      if (!paymentIntent || paymentIntent.status !== "succeeded") {
+        setErrors("Payment failed");
+        return;
+      }
 
-    const shippingInfo = {
-      address,
-      city,
-      state,
-      zip,
-    };
+      const shippingInfo = {
+        address,
+        city,
+        state,
+        zip,
+      };
 
-    const createdOrder = await (dispatch as any)(
-      createOrderThunk(paymentIntent.id, shippingInfo),
-    );
-    if (createdOrder?.id) {
-      closeModal();
-      navigate(`/checkout/success/${createdOrder.id}`);
-      setAddress("");
-      setCity("");
-      setState("");
-      setZip("");
-      setErrors(null);
+      const createdOrder = await (dispatch as any)(
+        createOrderThunk(paymentIntent.id, shippingInfo),
+      );
+
+      if (createdOrder?.id) {
+        closeModal();
+        navigate(`/checkout/success/${createdOrder.id}`);
+        setAddress("");
+        setCity("");
+        setState("");
+        setZip("");
+        setErrors(null);
+        setIsLoading(false);
+      } else {
+        setErrors(
+          `Your payment went through, but we couldn't save your order. Please keep this reference: ${paymentIntent.id}`,
+        );
+      }
+    } catch {
+      setErrors("Something went wrong. Please try again.");
+    } finally {
       setIsLoading(false);
-    } else {
-      setErrors("Failed to create order");
     }
   };
 
@@ -146,13 +145,14 @@ function CheckoutForm() {
               style: {
                 base: {
                   fontSize: "16px",
-                  color: "#383838",
+                  color: "#f4f1ea",
+                  iconColor: "#a39fb2",
                   fontFamily: "serif",
-                  "::placeholder": { color: "#8b4789" },
+                  "::placeholder": { color: "#6d6a7a" },
                 },
                 invalid: {
-        color: '#9e2146',
-      },
+                  color: "#ff8a8a", iconColor: "#ff8a8a",
+                },
               },
             }}
           />
@@ -162,9 +162,18 @@ function CheckoutForm() {
           <summary>View Demo Card Numbers</summary>
           <div className="demo-cards">
             <ul>
-              <li>Success: 4242 4242 4242 4242 | Exp: 12/34 | CVC: 123 | Zip: 12345</li>
-              <li>Declined: 4000 0000 0000 0002 | Exp: 12/34 | CVC: 123 | Zip: 12345</li>
-              <li>No Funds: 4000 0000 0000 9995 | Exp: 12/34 | CVC: 123 | Zip: 12345</li>
+              <li>
+                Success: 4242 4242 4242 4242 | Exp: 12/34 | CVC: 123 | Zip:
+                12345
+              </li>
+              <li>
+                Declined: 4000 0000 0000 0002 | Exp: 12/34 | CVC: 123 | Zip:
+                12345
+              </li>
+              <li>
+                No Funds: 4000 0000 0000 9995 | Exp: 12/34 | CVC: 123 | Zip:
+                12345
+              </li>
             </ul>
           </div>
         </details>

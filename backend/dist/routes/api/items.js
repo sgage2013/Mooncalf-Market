@@ -79,6 +79,9 @@ router.get("/category/:categoryId/:subCategoryId/items/:itemId", (req, res) => _
             price: item.price,
             description: item.description,
             stars: avgRating,
+            reviewCount: reviews.length,
+            categoryId: item.subCategory.categoryId,
+            subCategoryId: item.subCategoryId,
             category: item.subCategory.category.name,
             subCategory: item.subCategory.name,
             reviews
@@ -89,7 +92,7 @@ router.get("/category/:categoryId/:subCategoryId/items/:itemId", (req, res) => _
         return res.status(500).json({ message: "Internal Server Error" });
     }
 }));
-router.get('/category/:categoryId/items', auth_1.validateUser, (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+router.get('/category/:categoryId/items', (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const paramCategoryId = parseInt(req.params.categoryId, 10);
     try {
         const items = yield Item.findAll({
@@ -114,7 +117,7 @@ router.get('/category/:categoryId/items', auth_1.validateUser, (req, res) => __a
         return res.status(500).json({ message: 'Internal Server Error' });
     }
 }));
-router.get("/items/:itemId", auth_1.validateUser, (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+router.get("/items/:itemId", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const itemId = parseInt(req.params.itemId, 10);
     try {
         const item = yield Item.findByPk(itemId, {
@@ -161,6 +164,9 @@ router.get("/items/:itemId", auth_1.validateUser, (req, res) => __awaiter(void 0
             price: item.price,
             description: item.description,
             stars: avgRating,
+            reviewCount: reviews.length,
+            categoryId: item.subCategory.categoryId,
+            subCategoryId: item.subCategoryId,
             category: item.subCategory.category.name,
             subCategory: item.subCategory.name,
             reviews,
@@ -210,7 +216,7 @@ router.post("/items/:itemId/reviews", auth_1.validateUser, (req, res) => __await
         return res.status(500).json({ message: "Unable to create review" });
     }
 }));
-router.get("/items/:itemId/reviews", auth_1.validateUser, (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+router.get("/items/:itemId/reviews", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { itemId } = req.params;
         const reviews = yield Review.findAll({

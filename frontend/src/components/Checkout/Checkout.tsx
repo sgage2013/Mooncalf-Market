@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "../../redux/store";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { ICartState, ICartItem } from "../../redux/types/cart";
 import { getCartItemsThunk } from "../../redux/cart";
 import { Elements } from "@stripe/react-stripe-js";
@@ -14,19 +14,12 @@ const stripePromise = loadStripe(
 );
 
 function Checkout() {
-  const user = useAppSelector((state) => state.session.user);
   const dispatch: any = useAppDispatch();
   const navigate = useNavigate();
   const cartState: ICartState = useAppSelector((state) => state.cart);
   const cartItems: ICartItem[] = cartState.cart?.cartItems || [];
-  const [errors, setErrors] = useState<string | null>(null);
-
-
-  useEffect(() => {
-    if (!user) {
-      navigate("/login");
-    }
-  }, [user, navigate]);
+  const [loaded, setLoaded] = useState(false);
+  const ready = loaded || cartState.cart !== null;
 
   useEffect(() => {
     if (!cartState.cart) {
@@ -35,13 +28,10 @@ function Checkout() {
   }, [cartState.cart, dispatch]);
 
   useEffect(() => {
-    if (cartItems.length === 0) {
-      setErrors(
-        "Your cart is empty. Please add items before proceeding to checkout.",
-      );
+    if (ready && cartItems.length === 0) {
       navigate("/cart");
     }
-  }, [cartItems, navigate]);
+  }, [ready, cartItems.length, navigate]);
 
 
   const totalItems = cartItems.reduce(
@@ -49,72 +39,91 @@ function Checkout() {
     0,
   );
 
-  if (errors) {
-    setErrors(errors);
+
+   if (!ready) {
+    return (
+      <div className="checkout-page">
+        <p className="checkout-status">Loading your order…</p>
+      </div>
+    );
   }
 
-  return (
-    <div className="checkout-container">
-      <div className="checkout-layout">
-        <div className="order-summary">
-          <h2>Order Summary</h2>
-          <div className="order-items">
-            {cartItems.map((cartItem) => (
-              <div key={cartItem.id} className="order-item">
+   if (cartItems.length === 0) return null;
+
+    return (
+    <div className="checkout-page">
+      <header className="checkout-header">
+        <p className="checkout-eyebrow">
+  Final check · {totalItems} {totalItems === 1 ? "item" : "items"}
+</p>
+        <h1 className="checkout-title">Review your order</h1>
+      </header>
+
+      <div className="checkout-card">
+        <div className="checkout-items">
+          {cartItems.map((cartItem) => {
+            const price =
+              typeof cartItem.item.price === "string"
+                ? parseFloat(cartItem.item.price)
+                : cartItem.item.price;
+
+            return (
+              <div key={cartItem.id} className="checkout-item">
                 <img
                   src={cartItem.item.mainImageUrl}
                   alt={cartItem.item.name}
+                  className="checkout-item-image"
                 />
-                <div className="item-details">
-                  <p className="item-name">{cartItem.item.name}</p>
-                  <p className="item-quantity">Quantity: {cartItem.quantity}</p>
+                <div className="checkout-item-details">
+                  <p className="checkout-item-name">{cartItem.item.name}</p>
+                  <p className="checkout-item-qty">
+                    Quantity: {cartItem.quantity}
+                  </p>
                 </div>
-                <p className="item-price">
-                  $
-                  {typeof cartItem.item.price === "string"
-                    ? parseFloat(cartItem.item.price).toFixed(2)
-                    : cartItem.item.price.toFixed(2)}
+                <p className="checkout-item-total">
+                  ${(price * cartItem.quantity).toFixed(2)}
                 </p>
               </div>
-            ))}
-          </div>
-          <div className="order-total">
-            <p>Items: {totalItems}</p>
-            <p>
-              Subtotal: <span>${cartState.subTotal.toFixed(2)}</span>
-            </p>
-            <p>
-              Shipping: <span>${cartState.shipping.toFixed(2)}</span>
-            </p>
-            <p>
-              Tax: <span>${cartState.tax.toFixed(2)}</span>
-            </p>
-            <div className="order-total-amount">
-              <p>
-                <span>Total:</span>
-                <span>
-                  $
-                  {cartItems
-                    .reduce(
-                      (total, item) => total + item.item.price * item.quantity,
-                      0,
-                    )
-                    .toFixed(2)}
-                </span>
-              </p>
-            </div>
-          </div>
-         <div className="checkout-details">
-          {errors && <p className="error">{errors}</p>}
-          <OpenModalButton
-    buttonText="Place Order"
-    modalComponent={<Elements stripe ={stripePromise}><CheckoutForm /></Elements>}
-    onModalClose={() => {}}
-/>
+            );
+          })}
         </div>
+
+        <div className="checkout-totals">
+          <div className="checkout-line">
+            <span>Subtotal</span>
+            <span>${cartState.subTotal.toFixed(2)}</span>
+          </div>
+          <div className="checkout-line">
+            <span>Tax</span>
+            <span>${cartState.tax.toFixed(2)}</span>
+          </div>
+          <div className="checkout-line">
+            <span>Shipping</span>
+            <span>${cartState.shipping.toFixed(2)}</span>
+          </div>
+          <div className="checkout-line total">
+            <span>Total</span>
+            <span>${cartState.orderTotal.toFixed(2)}</span>
+          </div>
+        </div>
+
+        <div className="checkout-place-order">
+          <OpenModalButton
+            buttonText="Place Order"
+            modalComponent={
+              <Elements stripe={stripePromise}>
+                <CheckoutForm />
+              </Elements>
+            }
+            onModalClose={() => {}}
+          />
+          <Link to="/cart" className="checkout-back">
+            Back to knapsack
+          </Link>
         </div>
       </div>
     </div>
   );
 }
+
 export default Checkout;

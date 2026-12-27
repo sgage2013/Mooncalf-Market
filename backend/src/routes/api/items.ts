@@ -1,4 +1,4 @@
-import { Response } from "express";
+import { Response, Request } from "express";
 import { ValidUser } from "../../typings/express";
 import { validateUser } from "../../utils/auth";
 import db from "../../db/models";
@@ -19,11 +19,12 @@ function validateReview(body: any) {
   }
   return null;
 }
+
 //get item by subcategory
 router.get(
   "/category/:categoryId/:subCategoryId/items/:itemId",
   
-  async (req: ValidUser, res: Response) => {
+  async (req: Request, res: Response) => {
     try {
       const { categoryId, subCategoryId, itemId } = req.params;
 
@@ -82,6 +83,9 @@ router.get(
             price: item.price,
             description: item.description,
             stars: avgRating,
+            reviewCount: reviews.length,
+            categoryId: item.subCategory.categoryId,
+            subCategoryId: item.subCategoryId,
             category: item.subCategory.category.name,
             subCategory: item.subCategory.name,
             reviews
@@ -92,8 +96,9 @@ router.get(
     }
   }
 );
+
 //get items by category
-router.get('/category/:categoryId/items', validateUser, async (req: ValidUser, res: Response) => {
+router.get('/category/:categoryId/items', async (req: Request, res: Response) => {
   const paramCategoryId = parseInt(req.params.categoryId, 10);
   try{
     const items = await Item.findAll({
@@ -111,7 +116,7 @@ router.get('/category/:categoryId/items', validateUser, async (req: ValidUser, r
     if(!items.length){
       return res.json({items})
     }
-    return res.json({ items})
+    return res.json({ items })
   } catch(error){
     console.log(error)
     return res.status(500).json({ message: 'Internal Server Error'})
@@ -121,8 +126,7 @@ router.get('/category/:categoryId/items', validateUser, async (req: ValidUser, r
 //get item by itemId
 router.get(
   "/items/:itemId",
-  validateUser,
-  async (req: ValidUser, res: Response) => {
+  async (req: Request, res: Response) => {
     const itemId = parseInt(req.params.itemId, 10);
     try {
       const item = await Item.findByPk(itemId, {
@@ -172,6 +176,9 @@ router.get(
         price: item.price,
         description: item.description,
         stars: avgRating,
+        reviewCount: reviews.length,
+        categoryId: item.subCategory.categoryId,
+        subCategoryId: item.subCategoryId,
         category: item.subCategory.category.name,
         subCategory: item.subCategory.name,
         reviews,
@@ -232,8 +239,7 @@ router.post(
 //get reviews for an item
 router.get(
   "/items/:itemId/reviews",
-  validateUser,
-  async (req: ValidUser, res: Response) => {
+  async (req: Request, res: Response) => {
     try {
       const { itemId } = req.params;
       const reviews = await Review.findAll({
